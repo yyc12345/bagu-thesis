@@ -81,6 +81,8 @@ class XThesis2DocxCli:
     """The path to output Docx file"""
     config_file: Path
     """The path to XThesis2Docx configuration file"""
+    resource_dir: Path
+    """The path to resource directory for finding images and other resources referred in XThesis file"""
 
 
 def parse_xthesis2docx_cli() -> XThesis2DocxCli:
@@ -120,9 +122,21 @@ def parse_xthesis2docx_cli() -> XThesis2DocxCli:
         help="The path to XThesis2Docx configuration file",
         metavar="CONFIG.toml",
     )
+    parser.add_argument(
+        "-r",
+        "--resource-dir",
+        dest="resource_dir",
+        action="store",
+        type=Path,
+        required=True,
+        help="The path to resource directory for finding images and other resources referred in XThesis file",
+        metavar="RESOURCE_DIR",
+    )
 
     args = parser.parse_args()
-    return XThesis2DocxCli(args.input_file, args.output_file, args.config_file)
+    return XThesis2DocxCli(
+        args.input_file, args.output_file, args.config_file, args.resource_dir
+    )
 
 
 @dataclass(frozen=True)
@@ -138,7 +152,7 @@ class LaTeX2DocxCli:
     backend_config_file: Path
     """The path to XThesis2Docx configuration file"""
     resource_dir: Path
-    """The path to resource directory for finding images and other resources referred in LaTeX file"""
+    """The path to resource directory for finding images and other resources referred in file"""
 
     def break_into(
         self, intermediate_file: Path
@@ -157,7 +171,10 @@ class LaTeX2DocxCli:
                 self.resource_dir,
             ),
             XThesis2DocxCli(
-                intermediate_file, self.output_file, self.backend_config_file
+                intermediate_file,
+                self.output_file,
+                self.backend_config_file,
+                self.resource_dir,
             ),
         )
 
@@ -215,7 +232,7 @@ def parse_latex2docx_cli() -> LaTeX2DocxCli:
         action="store",
         type=Path,
         required=True,
-        help="The path to resource directory for finding images and other resources referred in LaTeX file",
+        help="The path to resource directory for finding images and other resources referred in file",
         metavar="RESOURCE_DIR",
     )
 
