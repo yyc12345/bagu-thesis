@@ -1,5 +1,6 @@
 ## ======== Personal ========
-
+# Ignore generated files
+/xthesis/*.py
 
 ## ======== Python ========
 # Python-generated files
