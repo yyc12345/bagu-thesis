@@ -1,7 +1,8 @@
-import cli
+import cli.baguthesis
+
 
 def main():
-    args = cli.parse_latex2docx_cli()
+    args = cli.baguthesis.parse_cli()
 
 
 if __name__ == "__main__":

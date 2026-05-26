@@ -1,7 +1,8 @@
-import cli
+import cli.latex2xthesis
+
 
 def main():
-    args = cli.parse_latex2xthesis_cli()
+    args = cli.latex2xthesis.parse_cli()
 
 
 if __name__ == "__main__":

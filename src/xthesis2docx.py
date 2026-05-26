@@ -1,7 +1,8 @@
-import cli
+import cli.xthesis2docx
+
 
 def main():
-    args = cli.parse_xthesis2docx_cli()
+    args = cli.xthesis2docx.parse_cli()
 
 
 if __name__ == "__main__":
