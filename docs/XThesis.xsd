@@ -28,6 +28,8 @@
       <xs:element ref="equation"/>
       <xs:element ref="figure"/>
       <xs:element ref="table"/>
+      <xs:element ref="ol"/>
+      <xs:element ref="ul"/>
       <xs:element ref="pagebreaker"/>
     </xs:choice>
   </xs:group>
@@ -97,8 +99,7 @@
     </xs:annotation>
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element ref="paragraph"/>
-        <xs:element ref="pagebreaker"/>
+        <xs:group ref="sectionBodyContent"/>
       </xs:choice>
       <xs:attribute name="caption" type="xs:string" use="required">
         <xs:annotation>
@@ -417,6 +418,41 @@
     <xs:annotation>
       <xs:documentation>表格的一个单元格。文本内容为单元格中显示的文本，不包含任何样式设定（如跨列、边框等）。</xs:documentation>
     </xs:annotation>
+  </xs:element>
+
+  <!-- ===== List Elements ===== -->
+
+  <xs:element name="ol">
+    <xs:annotation>
+      <xs:documentation>表示有序列表。内部包含多个 li 列表项。</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="li" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="ul">
+    <xs:annotation>
+      <xs:documentation>表示无序列表。内部包含多个 li 列表项。</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="li" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="li">
+    <xs:annotation>
+      <xs:documentation>列表项，仅可为 ol 或 ul 的子元素。其内容由 span、inlineeq、b、i、ref、cref、cite 等内联元素组成。</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:group ref="paraInlineContent"/>
+      </xs:choice>
+    </xs:complexType>
   </xs:element>
 
   <!-- ===== Misc ===== -->
