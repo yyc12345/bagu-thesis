@@ -45,7 +45,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "pandoc-tex-numbering", specifier = ">=1.3.3" }]
+requires-dist = [{ name = "pandoc-tex-numbering", specifier = "==1.3.3" }]
 
 [[package]]
 name = "panflute"
