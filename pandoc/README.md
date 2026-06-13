@@ -42,6 +42,36 @@ uv run pandoc <thesis.tex> \
 - `--reference-doc=my-thesis.docx`设置了转换到DOCX格式时使用的模板。你也可以把`my-thesis.docx`换成你想要的模板，至于如何编辑属于你的模板，请参考后文。
 - `-o <thesis.docx>`：在执行的时候将`<thesis.docx>`替换为指向你存储转换后的DOCX文档的路径。
 
+# 过滤器补丁
+
+本项目采用了名为`pandoc-tex-numbering`的过滤器，这是一个很棒的项目，但它在图标标题的事情上没有任何方法可以做到我期望的样子，因此我不得不使用一种比较“脏”的手段来使其达到我想要的效果。我采用Git Diff的方式给下载下来的`pandoc-tex-numbering`包的源码打补丁，使其符合我的需求。下面将介绍如何打补丁。
+
+## 应用补丁
+
+> [!WARNING]
+> 应用补丁前，请确保已经使用`uv sync`指令配置好虚拟环境，否则以下指令无效。
+
+在该目录下执行以下命令以应用补丁：
+
+```sh
+git apply --directory pandoc/.venv/Lib/site-packages/pandoc_tex_numbering numbering-caption-delimiter.diff 
+```
+
+其中`--directory`选项用于在`diff`文件的路径前附加指定路径，使其成为一个完整的，相对于git根目录的路径。
+
+## 撤销补丁
+
+> [!WARNING]
+> 如果不执行撤销补丁的指令，由于Astral UV的硬链接原因，所有使用该版本`pandoc-tex-numbering`包的项目都会受到该补丁影响。因此我强烈建议在使用完本环境后将补丁撤销。
+
+当你使用完本环境后，执行以下命令以撤销补丁：
+
+```sh
+git apply -R --directory pandoc/.venv/Lib/site-packages/pandoc_tex_numbering numbering-caption-delimiter.diff 
+```
+
+其中`-R`选项表示反向应用补丁。
+
 # DOCX模板
 
 该目录下的`my-thesis.docx`文件是我已经编辑好的模板。该模板可以满足我的大部分的需求，输出也足够的美观。
